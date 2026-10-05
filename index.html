@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Syoufi Hunting Store</title>
+<link rel="icon" type="image/png" href="images/logo.png">
+<link rel="stylesheet" href="css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- Promo Modal -->
+<div class="modal-overlay" id="promoModal">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+    <div class="modal-body">
+      <p class="modal-eyebrow">NEW ARRIVAL</p>
+      <h2>GEAR UP FOR<br>THE SEASON</h2>
+      <p class="modal-sub">Up to 30% off selected hunting apparel &amp; optics</p>
+      <a href="#shop" class="btn btn-primary">SHOP NOW</a>
+    </div>
+  </div>
+</div>
+
+<!-- Top bar -->
+<header class="topbar">
+  <div class="topbar-left">
+    <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="social-icons">
+      <a href="#" aria-label="Facebook">FB</a>
+      <a href="#" aria-label="Instagram">IG</a>
+    </div>
+  </div>
+  <div class="topbar-search">
+    <input type="text" placeholder="Search products...">
+    <button aria-label="Search">&#128269;</button>
+  </div>
+  <div class="topbar-right">
+    <button class="icon-btn" aria-label="Account">&#128100;</button>
+    <button class="icon-btn" aria-label="Wishlist">&#9825;</button>
+    <button class="icon-btn cart-btn" aria-label="Cart">
+      &#128722;
+      <span class="cart-count">0</span>
+    </button>
+  </div>
+</header>
+
+<div class="layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <a href="index.html" class="brand">
+      <img src="images/logo.png" alt="Syoufi Hunting" class="brand-logo">
+    </a>
+    <nav class="category-nav">
+      <a href="#" class="active">ACCESSORIES</a>
+      <a href="#">SHOTGUN ACCESSORIES</a>
+      <a href="#">AIRGUN ACCESSORIES</a>
+      <a href="#">AMMUNITION</a>
+      <a href="#">APPAREL</a>
+      <a href="#">FOOTWEAR</a>
+      <a href="#">GADGETS</a>
+      <a href="#">GUN</a>
+      <a href="#">OPTICS</a>
+      <a href="#">OUTDOOR ESSENTIALS</a>
+      <a href="#">SECURITY</a>
+      <a href="#">SHOOTING</a>
+      <a href="#">KNIVES &amp; TOOLS</a>
+      <a href="#">CAMPING</a>
+    </nav>
+    <div class="sidebar-footer">
+      <p>WE ARE HIRING</p>
+    </div>
+  </aside>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <!-- Main content -->
+  <main class="main">
+
+    <!-- Hero -->
+    <section class="hero">
+      <img src="images/hero-banner.jpg" alt="Syoufi hunter overlooking the mountains at sunset" class="hero-photo">
+      <div class="hero-scrim"></div>
+      <div class="hero-content">
+        <p class="hero-eyebrow">SYOUFI HUNTING STORE</p>
+        <h1>EQUIPPED FOR<br>EVERY TERRAIN</h1>
+        <a href="#shop" class="btn btn-primary">EXPLORE COLLECTION</a>
+      </div>
+    </section>
+
+    <!-- Category strip -->
+    <section class="category-strip">
+      <a href="#" class="cat-chip">Apparel</a>
+      <a href="#" class="cat-chip">Footwear</a>
+      <a href="#" class="cat-chip">Optics</a>
+      <a href="#" class="cat-chip">Ammunition</a>
+      <a href="#" class="cat-chip">Gadgets</a>
+      <a href="#" class="cat-chip">Knives</a>
+      <a href="#" class="cat-chip">Camping</a>
+      <a href="#" class="cat-chip">Security</a>
+    </section>
+
+    <div id="shop">
+    <!-- Product sections (populated by JS) -->
+    <section class="product-section" data-section="PENTAGON GEAR">
+      <div class="section-head">
+        <h2>PENTAGON GEAR</h2>
+        <a href="#" class="more-link">more &rsaquo;</a>
+      </div>
+      <div class="product-grid" data-grid="pentagon"></div>
+    </section>
+
+    <section class="product-section" data-section="APEX APPAREL">
+      <div class="section-head">
+        <h2>APEX APPAREL</h2>
+        <a href="#" class="more-link">more &rsaquo;</a>
+      </div>
+      <div class="product-grid" data-grid="apex"></div>
+    </section>
+
+    <section class="product-section" data-section="TRAILMARK OPTICS">
+      <div class="section-head">
+        <h2>TRAILMARK OPTICS</h2>
+        <a href="#" class="more-link">more &rsaquo;</a>
+      </div>
+      <div class="product-grid" data-grid="trailmark"></div>
+    </section>
+
+    <section class="product-section" data-section="IRONCLAD CARE">
+      <div class="section-head">
+        <h2>IRONCLAD CARE</h2>
+        <a href="#" class="more-link">more &rsaquo;</a>
+      </div>
+      <div class="product-grid" data-grid="ironclad"></div>
+    </section>
+    </div>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+      <h2>JOIN THE HUNT</h2>
+      <p>Sign up for early access to drops, restocks and exclusive offers.</p>
+      <form class="newsletter-form" id="newsletterForm">
+        <input type="email" placeholder="Your email address" required>
+        <button type="submit" class="btn btn-primary">SUBSCRIBE</button>
+      </form>
+    </section>
+
+  </main>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-col">
+      <img src="images/logo.png" alt="Syoufi Hunting" class="brand-logo">
+      <p class="footer-about">Syoufi Hunting Store: premium hunting, shooting and outdoor gear for every terrain and every season.</p>
+    </div>
+    <div class="footer-col">
+      <h3>SHOP</h3>
+      <a href="#">Apparel</a>
+      <a href="#">Footwear</a>
+      <a href="#">Optics</a>
+      <a href="#">Ammunition</a>
+      <a href="#">Gun</a>
+    </div>
+    <div class="footer-col">
+      <h3>SUPPORT</h3>
+      <a href="#">Contact Us</a>
+      <a href="#">Shipping &amp; Returns</a>
+      <a href="#">FAQ</a>
+      <a href="#">Store Locator</a>
+    </div>
+    <div class="footer-col">
+      <h3>COMPANY</h3>
+      <a href="#">About Syoufi</a>
+      <a href="#">Careers</a>
+      <a href="#">Terms &amp; Conditions</a>
+      <a href="#">Privacy Policy</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Syoufi Hunting Store. All rights reserved.</p>
+    <div class="social-icons">
+      <a href="#" aria-label="Facebook">FB</a>
+      <a href="#" aria-label="Instagram">IG</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
