@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Syoufi Hunting Store</title>
+<link rel="icon" type="image/webp" href="images/logo.webp">
+<link rel="stylesheet" href="css/style.css?v=14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="icon-whatsapp" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.5h-.01a9.45 9.45 0 0 1-4.82-1.32l-.35-.21-3.58.94.96-3.49-.23-.36a9.43 9.43 0 0 1-1.45-5.03c0-5.22 4.25-9.46 9.48-9.46 2.53 0 4.9.99 6.69 2.78a9.4 9.4 0 0 1 2.77 6.69c0 5.22-4.25 9.46-9.46 9.46zm8.05-17.51A11.3 11.3 0 0 0 12.04.66C5.77.66.66 5.76.66 12.03c0 2 .52 3.96 1.52 5.69L.57 23.6l6.04-1.58a11.36 11.36 0 0 0 5.43 1.38h.01c6.27 0 11.38-5.1 11.38-11.37 0-3.04-1.18-5.9-3.34-8.04z"/>
+  </symbol>
+  <symbol id="icon-facebook" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M13.5 21.5v-8h2.7l.4-3.2h-3.1V8.3c0-.9.3-1.5 1.6-1.5h1.7V4c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.3H7.6v3.2h2.7v8h3.2z"/>
+  </symbol>
+  <symbol id="icon-instagram" viewBox="0 0 24 24">
+    <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <circle cx="17.3" cy="6.7" r="1.15" fill="currentColor"/>
+  </symbol>
+  <symbol id="icon-tiktok" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M16.6 3c.3 2.2 1.6 3.6 3.9 3.8v3a7 7 0 0 1-3.8-1.2v6.2c0 3.6-2.7 6.2-6.1 6.2a6 6 0 0 1-6.1-6.1c0-3.6 3-6.3 6.8-5.9v3.2c-1.8-.3-3.6.8-3.6 2.7 0 1.6 1.2 2.8 2.8 2.8 1.7 0 2.9-1.1 2.9-3.2V3h3.2z"/>
+  </symbol>
+</svg>
+
+<!-- Announcement bar -->
+<div class="announce" id="announce" hidden></div>
+
+<!-- Promo popup -->
+<div class="modal-overlay hidden" id="promoModal">
+  <div class="modal">
+    <button class="modal-close" data-close-promo aria-label="Close">&times;</button>
+    <img class="modal-image" id="promoImage" alt="" hidden>
+    <div class="modal-body">
+      <p class="modal-eyebrow" id="promoEyebrow"></p>
+      <h2 id="promoTitle"></h2>
+      <p class="modal-sub" id="promoText"></p>
+      <a href="#shop" class="btn btn-primary" id="promoButton" data-close-promo></a>
+    </div>
+  </div>
+</div>
+
+<!-- Top bar -->
+<header class="topbar">
+  <div class="topbar-left">
+    <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="social-icons js-social"></div>
+  </div>
+  <form class="topbar-search" id="searchForm" role="search">
+    <input type="search" id="searchInput" placeholder="Search products..." aria-label="Search products">
+    <button aria-label="Search">&#128269;</button>
+  </form>
+  <div class="topbar-right">
+    <a href="#" target="_blank" rel="noopener" class="icon-btn whatsapp-btn js-wa" aria-label="Chat on WhatsApp"><svg class="wa-icon"><use href="#icon-whatsapp"/></svg></a>
+    <button class="icon-btn" id="wishlistBtn" aria-label="Wishlist">&#9825;<span class="cart-count" id="wishCount" hidden>0</span></button>
+    <button class="icon-btn cart-btn" id="cartBtn" aria-label="Cart">&#128722;<span class="cart-count" id="cartCount">0</span></button>
+  </div>
+</header>
+
+<div class="layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <a href="#/" class="brand">
+      <img src="images/logo.webp" alt="Syoufi Hunting" class="brand-logo js-logo">
+    </a>
+    <form class="sidebar-search" id="sidebarSearch" role="search">
+      <input type="search" placeholder="Search products..." aria-label="Search products">
+    </form>
+    <nav class="category-nav" id="categoryNav"></nav>
+    <div class="sidebar-footer">
+      <a href="#" id="hiringLink"><p id="hiringText"></p></a>
+      <a href="#" target="_blank" rel="noopener" class="whatsapp-link sidebar-phone js-wa" aria-label="Chat on WhatsApp"><svg class="wa-icon"><use href="#icon-whatsapp"/></svg><span class="js-phone"></span></a>
+    </div>
+  </aside>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <!-- Main content -->
+  <main class="main">
+
+    <div id="homeView">
+      <section class="hero">
+        <img src="images/hero-banner.webp" alt="" class="hero-photo" id="heroImage">
+        <div class="hero-scrim"></div>
+        <div class="hero-content">
+          <p class="hero-eyebrow" id="heroEyebrow"></p>
+          <h1 id="heroTitle"></h1>
+          <a href="#shop" class="btn btn-primary" id="heroButton"></a>
+        </div>
+      </section>
+
+      <section class="category-block" aria-label="Shop by category">
+        <div class="section-head">
+          <h2>Shop by category</h2>
+        </div>
+        <div class="category-grid" id="chipStrip"></div>
+      </section>
+
+      <div id="shop"></div>
+    </div>
+
+    <div id="listView" hidden>
+      <div class="list-head">
+        <a href="#/" class="back-link">&lsaquo; Home</a>
+        <h2 id="listTitle"></h2>
+        <div class="list-tools">
+          <span class="list-count" id="listCount"></span>
+          <select id="listSort" aria-label="Sort products">
+            <option value="featured">Featured</option>
+            <option value="newest">Newest</option>
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+          </select>
+        </div>
+      </div>
+      <div class="list-banner" id="listBanner" hidden></div>
+      <div class="product-grid" id="listGrid"></div>
+      <nav class="pager" id="listPager" hidden aria-label="Product pages"></nav>
+      <p class="empty-state" id="listEmpty" hidden>No products found.</p>
+    </div>
+
+    <div id="productView" hidden>
+      <div class="list-head">
+        <a href="#/" class="back-link" id="productBack">&lsaquo; Home</a>
+      </div>
+      <div id="productBody"></div>
+    </div>
+
+    <section class="newsletter" id="newsletter">
+      <h2 id="newsletterTitle"></h2>
+      <p id="newsletterText"></p>
+      <form class="newsletter-form" id="newsletterForm">
+        <input type="email" placeholder="Your email address" required>
+        <button type="submit" class="btn btn-primary">SUBSCRIBE</button>
+      </form>
+    </section>
+
+  </main>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-grid" id="footerGrid">
+    <div class="footer-col">
+      <img src="images/logo.webp" alt="Syoufi Hunting" class="brand-logo js-logo">
+      <p class="footer-about" id="footerAbout"></p>
+      <a href="#" target="_blank" rel="noopener" class="whatsapp-link footer-phone js-wa" aria-label="Chat on WhatsApp"><svg class="wa-icon"><use href="#icon-whatsapp"/></svg><span class="js-phone"></span></a>
+    </div>
+    <div class="footer-col" id="footerShop"></div>
+  </div>
+  <div class="footer-bottom">
+    <p id="copyright"></p>
+    <div class="social-icons js-social"></div>
+  </div>
+</footer>
+
+<!-- Info pages -->
+<div class="overlay" id="pageModal" hidden>
+  <div class="sheet page-sheet" role="dialog" aria-modal="true">
+    <button class="modal-close" data-close-overlay aria-label="Close">&times;</button>
+    <h2 id="pageTitle"></h2>
+    <div class="page-content" id="pageContent"></div>
+  </div>
+</div>
+
+<!-- Side drawer: cart, wishlist, checkout -->
+<div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-head">
+    <h3 id="drawerTitle"></h3>
+    <button class="modal-close" id="drawerClose" aria-label="Close">&times;</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+</aside>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="js/main.js?v=16"></script>
+</body>
+</html>

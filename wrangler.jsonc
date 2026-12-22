@@ -1,0 +1,32 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "syoufi-hunting-store",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-09-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/uploads/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "syoufi-store",
+      "database_id": "baf6235e-fe24-4b89-a4ca-3383da70088d",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "UPLOADS",
+      "bucket_name": "syoufi-uploads"
+    }
+  ],
+  "vars": {
+    // First admin username. The password comes from the ADMIN_PASSWORD secret.
+    "ADMIN_USER": "syoufi"
+  },
+  "observability": {
+    "enabled": true
+  }
+}

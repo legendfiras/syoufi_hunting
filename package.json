@@ -1,0 +1,15 @@
+{
+  "name": "syoufi-hunting-store",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Syoufi Hunting Store website with admin panel, on Cloudflare Workers",
+  "scripts": {
+    "dev": "wrangler dev --port 5214",
+    "deploy": "wrangler deploy",
+    "db:migrate:local": "wrangler d1 migrations apply syoufi-store --local",
+    "db:migrate": "wrangler d1 migrations apply syoufi-store --remote"
+  },
+  "devDependencies": {
+    "wrangler": "^4.148.0"
+  }
+}
